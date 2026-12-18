@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendify - Student Attendance</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2 class="logo">Attendify.</h2>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#attendance">Attendance</a>
+        <a href="#register">Registration</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <p class="tag">STUDENT ATTENDANCE SYSTEM</p>
+
+        <h1>Welcome to</h1>
+        <h2>Attendify Dashboard</h2>
+
+        <hr>
+
+        <p>
+            View student details and check daily attendance records.
+        </p>
+
+        <a href="#dashboard" class="btn">
+            View Attendance
+        </a>
+    </div>
+
+    
+
+</section>
+
+<!-- DASHBOARD CARDS -->
+<section class="dashboard" id="dashboard">
+
+    <div class="card">
+        <div class="card-icon">👨‍🎓</div>
+        <h3>Total Students</h3>
+        <h1 class="purple">120</h1>
+        <p>Registered Students</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">✅</div>
+        <h3>Present Today</h3>
+        <h1 class="green-text">105</h1>
+        <p>Students Present</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">❌</div>
+        <h3>Absent Today</h3>
+        <h1 class="red-text">15</h1>
+        <p>Students Absent</p>
+    </div>
+
+</section>
+
+<!-- ATTENDANCE TABLE -->
+<section class="section" id="attendance">
+
+    <h2>Attendance Records</h2>
+    <p class="subtitle">Student attendance details</p>
+
+    <hr>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Student Name</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Sujit</td>
+                    <td>AI & DS</td>
+                    <td>18-12-2026</td>
+                    <td><span class="status present">Present</span></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Arun</td>
+                    <td>CSE</td>
+                    <td>18-12-2026</td>
+                    <td><span class="status absent">Absent</span></td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Kumar</td>
+                    <td>ECE</td>
+                    <td>18-12-2026</td>
+                    <td><span class="status present">Present</span></td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Ravi</td>
+                    <td>AI & DS</td>
+                    <td>18-12-2026</td>
+                    <td><span class="status present">Present</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- REGISTRATION FORM -->
+<section class="section" id="register">
+
+    <h2>Student Registration</h2>
+    <p class="subtitle">Register a new student</p>
+
+    <hr>
+
+    <form id="studentForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Student Name</label>
+                <input type="text" id="studentName"
+                placeholder="Enter student name" required>
+            </div>
+
+            <div class="field">
+                <label>Register Number</label>
+                <input type="text" id="regNumber"
+                placeholder="Enter register number" required>
+            </div>
+
+            <div class="field">
+                <label>Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option>AI & DS</option>
+                    <option>CSE</option>
+                    <option>ECE</option>
+                    <option>EEE</option>
+                    <option>Mechanical</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="email"
+                placeholder="Enter email" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Register Student
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Attendify Student Dashboard | All Rights Reserved</p>
+</footer>
+
+<script>
+document.getElementById("studentForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("studentName").value;
+    const reg = document.getElementById("regNumber").value;
+
+    document.getElementById("message").textContent =
+        "Registration successful! Welcome " + name +
+        " (Register No: " + reg + ")";
+
+    document.getElementById("studentForm").reset();
+
+});
+</script>
+
+</body>
+</html>
